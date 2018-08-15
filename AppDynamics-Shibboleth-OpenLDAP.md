@@ -218,7 +218,6 @@ Ref:  [https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-att
 
 #### 4. ldap.properties
 
--
   -   Comment out line 19 : idp.authn.LDAP.trustCertificates
   -   Comment out line 22: idp.authn.LDAP.trustStore
   -   Update idp.authn.LDAP.baseDN  to whatever your baseDn value is, mine is  ou=uk,dc=appd,dc=com
@@ -232,8 +231,8 @@ Ref: [https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-ldap
 
 Locate _idp.encryption.optional_ property at line 60. uncomment it and change the value to true. This is necessary because the Controller requires SAML responses to be signed and encrypted. It took a while to figure this out.
 
-> #If true, encryption will happen whenever a key to use can be located, but
-> #failure to encrypt won&#39;t result in request failure.
+> #If true, encryption will happen whenever a key to use can be located, but failure to encrypt won&#39;t result in request failure.
+>
 > idp.encryption.optional = true
 
 Ref : [https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-idp-properties](https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-idp-properties)
