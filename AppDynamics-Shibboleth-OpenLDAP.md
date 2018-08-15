@@ -74,9 +74,9 @@ Once that&#39;s done, execute:
 
 `sudo update-alternatives --config java`
 
-copy the jdk path, run _`sudo vi /etc/environment`  ,_ then add
+copy the jdk path, run `sudo vi /etc/environment` , then add
 
-`JAVA\_HOME=&quot;/usr/lib/jvm/java-8-oracle&quot;`
+`JAVA\_HOME="/usr/lib/jvm/java-8-oracle"`
 
 to set the JAVA\_HOME environment variable.
 
@@ -88,7 +88,7 @@ Modify your `/etc/hosts`:
 
 `vim /etc/hosts`
 
-<vm ip address> idp.appd.com
+`<vm ip address> idp.appd.com`
 
 _Note, ignore the step above if your server is assigned domain name, especially if you do not have a static IP_
 
@@ -114,17 +114,17 @@ Installation Directory: _[/opt/shibboleth-idp]_
 
 Hostname: _[idp.appd.com]_
 
-SAML EntityID: `[https://idp.appd.com/idp/shibboleth]`
+SAML EntityID: _[https://idp.appd.com/idp/shibboleth]_
 
 Attribute Scope: _[appd.com]_
 
-Backchannel PKCS12 Password: #PASSWORD-FOR-BACKCHANNEL#
+Backchannel PKCS12 Password: _#PASSWORD-FOR-BACKCHANNEL#_
 
-Re-enter password: #PASSWORD-FOR-BACKCHANNEL#
+Re-enter password: _#PASSWORD-FOR-BACKCHANNEL#_
 
-Cookie Encryption Key Password: #PASSWORD-FOR-COOKIE-ENCRYPTION#
+Cookie Encryption Key Password: _#PASSWORD-FOR-COOKIE-ENCRYPTION#_
 
-Re-enter password: #PASSWORD-FOR-COOKIE-ENCRYPTION#
+Re-enter password: _#PASSWORD-FOR-COOKIE-ENCRYPTION#_
 
 ### Configure Shibboleth
 
@@ -142,7 +142,7 @@ Let&#39;s get started!
 
 Change directory to the conf folder and let&#39;s start with the `attrribute-resolver-full.xml` file.
 
-1. attribute-resolver-full.xml
+##### 1. attribute-resolver-full.xml
 
 This configuration file defines how user attributes are to be constructed and then encoded prior to being sent on to a relying party trust.
 
@@ -171,7 +171,7 @@ Note that the StartTLSTrustCredential block is commented out because we do not r
 
 Ref: [https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-attribute-resolver-full-xml](https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-attribute-resolver-full-xml)
 
-2. services.xml
+##### 2. services.xml
 
 This is the master configuration file that defines authentication flow. In the services.xml file, locate attribute-resolver.xml, and change it to attribute-resolver-full.xml
 
@@ -186,43 +186,33 @@ This is the master configuration file that defines authentication flow. In the s
 
 This configuration file acts like shib&#39;s custom officer, it ensures only attributes that are defined are released to a Service Provider.  Add this block of code to the file, and change the value parameter to your controller&#39;s IP or URL.
 
-\&lt;AttributeFilterPolicy id=&quot;releaseToAppD&quot;\&gt;
+ ```xml 
+    <AttributeFilterPolicy id="releaseToAppD">
+        <PolicyRequirementRule xsi:type="Requester" value="http://192.168.33.1:8090/controller" />
+        <AttributeRule attributeID="givenName">
+            <PermitValueRule xsi:type="ANY" />
+        </AttributeRule>
 
-        \&lt;PolicyRequirementRule xsi:type=&quot;Requester&quot; value=&quot;http://192.168.33.1:8090/controller&quot; /\&gt;
+        <AttributeRule attributeID="uid">
+            <PermitValueRule xsi:type="ANY" />
+        </AttributeRule>
 
-        \&lt;AttributeRule attributeID=&quot;givenName&quot;\&gt;
+        <AttributeRule attributeID="mail">
+            <PermitValueRule xsi:type="ANY" />
+        </AttributeRule>
+    </AttributeFilterPolicy>
+```
 
-            \&lt;PermitValueRule xsi:type=&quot;ANY&quot; /\&gt;
+In this case, we will be releasing giveName, uid and mail attributes to the AppDynamics controller which is the Service Provider (SP) in this context.
 
-        \&lt;/AttributeRule\&gt;
-
-        \&lt;AttributeRule attributeID=&quot;uid&quot;\&gt;
-
-            \&lt;PermitValueRule xsi:type=&quot;ANY&quot; /\&gt;
-
-        \&lt;/AttributeRule\&gt;
-
-        \&lt;AttributeRule attributeID=&quot;mail&quot;\&gt;
-
-            \&lt;PermitValueRule xsi:type=&quot;ANY&quot; /\&gt;
-
-        \&lt;/AttributeRule\&gt;
-
-    \&lt;/AttributeFilterPolicy\&gt;
-
-In this case, we will be releasing giveName, uid and mail attributes to the controller which is the Service Provider (SP) in this context.
-
-Further, if you need to provision more that one relying party trust (i.e \&gt;1 controller in this case), use  an OR condition in the PolicyRequirementRule element instead:
-
-         \&lt;PolicyRequirementRule xsi:type=&quot;OR&quot;\&gt;
-
-            \&lt;Rule xsi:type=&quot;Requester&quot; value=&quot;http://192.168.33.1:8090/controller&quot; /\&gt;
-
-            \&lt;Rule xsi:type=&quot;Requester&quot; value=&quot;http://ubuntuserver140412-israelpgc1c-hadm9i2w.srv.ravcloud.com:8090/controller&quot; /\&gt;
-
-        \&lt;/PolicyRequirementRule\&gt;
-
-        The value&#39;s value should be the same as what you&#39;ve specified in the service provider metedata.
+Further, if you need to provision more that one relying party trust (i.e \&gt; 2 or more AppDynamics controller in this case), use an OR condition in the PolicyRequirementRule element instead:
+ ```xml 
+         <PolicyRequirementRule xsi:type="OR">
+            <Rule xsi:type="Requester" value="http://192.168.33.1:8090/controller" />
+            <Rule xsi:type="Requester" value="http://192.168.33.2:8090:8090/controller" />
+        </PolicyRequirementRule>
+```
+The value&#39;s value should be the same as what you&#39;ve specified in the service provider metedata.
 
 Ref:  [https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-attribute-filter-xml](https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-attribute-filter-xml)
 
