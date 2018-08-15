@@ -243,22 +243,21 @@ This is where it got a bit challenging, unlike most applications I have worked w
 
 ##### 7. metadata-providers.xml
 
-        This file defines the IdP&#39;s own metadata location and all other service provider&#39;s  metadata.
-
-        Scroll to the bottom of the file and add this line - to define the controller&#39;s metadata as shown in 6 above.
+This file defines the IdP&#39;s own metadata location and all other service provider&#39;s  metadata.
+Scroll to the bottom of the file and add this line - to define the controller&#39;s metadata as shown in 6 above.
 
  ```xml 
  <MetadataProvider id="LocalMetadata" xsi:type="FilesystemMetadataProvider" metadataFile="%{idp.home}/metadata/controller.xml"/>
 ```
 repeat the above line (but change the providerID) for each service provider (ie. controller) you&#39;d like to add.
 
- Ref: [https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-metadata-provider-xml](https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-metadata-provider-xml)
+Ref: [https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-metadata-provider-xml](https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-metadata-provider-xml)
 
 ##### 8. access-control.xml
 
-         The IdP has a status page that gives a high level detail of your configurations. In order to access this page from a remote machine, you&#39;d need to provide the IP address of your machine
+The IdP has a status page that gives a high-level detail of your configurations. In order to access this page from a remote machine, you&#39;d need to provide the IP address of your machine
 
-        (whatismyip.com) in the allowed IP address ranges.
+(whatismyip.com) in the allowed IP address ranges.
 
 ```xml 
 <entry key="AccessByIPAddress">
@@ -272,20 +271,27 @@ p:allowedRanges="#{ {'127.0.0.1/32', '::1/128', 'your-internet-ip/32' } }" />
 Last but not the least, bump IdP logging level to temporarily DEBUG or TRACE to help you figure out any issues that may arise.
 
 > <!-- Logging level shortcuts. -->
+>
 > <variable name="idp.loglevel.idp" value="TRACE" />
+>
 > <variable name="idp.loglevel.ldap" value="TRACE" />
+>
 > <variable name="idp.loglevel.messages" value="INFO" />
+>
 > <variable name="idp.loglevel.encryption" value="INFO" />
+>
 > <variable name="idp.loglevel.opensaml" value="INFO" />
+>
 > <variable name="idp.loglevel.props" value="INFO" />
+>
 
 Ref: [https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-logback-xml](https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-logback-xml)
 
 ##### 10. Install NTP
 
-     sudo apt-get install ntp
+`sudo apt-get install ntp`
 
-     sudo service ntp restart
+`sudo service ntp restart`
 
 ### Install Tomcat 8
 
@@ -293,46 +299,42 @@ Download tomcat 8 from  [https://tomcat.apache.org/download-80.cgi](https://tomc
 
 1. Set **CATALINA\_HOME** in your /etc/environment file
 
-sudo vi /etc/environment
-paste: export CATALINA\_HOME=&#39;/opt/apache-tomcat-8.5.15&#39;
-source /etc/environment
+`sudo vi /etc/environment`
+paste: `export CATALINA\_HOME='/opt/apache-tomcat-8.5.15'`
+`source /etc/environment`
+
 2. Copy this [sh file](https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-setenv-sh)  into CATALINA\_HOME/bin
+
 3. Whilst in CATALINA\_HOME/bin, make the following scripts executable.
 
-sudo chmod +x setenv.sh catalina.sh shutdown.sh startup.sh
+`sudo chmod +x setenv.sh catalina.sh shutdown.sh startup.sh`
 
 1. **server.xml **
 
-          Comment out port 8080, and add the following block of code to open port 8433. Open port 8433 on Ravello
+Comment out port 8080, and add the following block of code to open port 8433. Open port 8433 on Ravello
 
-        \&lt;Connector
+```xml
+<Connector protocol="org.apache.coyote.http11.Http11NioProtocol" port="8443" maxThreads="200" scheme="https" secure="true" SSLEnabled="true" keystoreFile="/opt/shibboleth-idp/credentials/idp-backchannel.p12" keystorePass="appdynamics"
+clientAuth="false" sslProtocol="TLS"/>
+```
 
-protocol=&quot;org.apache.coyote.http11.Http11NioProtocol&quot;
-port=&quot;8443&quot; maxThreads=&quot;200&quot;
-scheme=&quot;https&quot; secure=&quot;true&quot; SSLEnabled=&quot;true&quot;
-keystoreFile=&quot;/opt/shibboleth-idp/credentials/idp-backchannel.p12&quot; keystorePass=&quot;appdynamics&quot;
-clientAuth=&quot;false&quot; sslProtocol=&quot;TLS&quot;
-/\&gt;
+_Note : KeystorePass should be the same as the backchannel password you provided whilst installing shibboleth. _
 
-_Note : KeystorePass should be the same as the backchannel password your provided whilst installing shibboleth. _
+Ref  [https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-server-xml](https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-server-xml)
 
-       Ref  [https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-server-xml](https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-server-xml)
+5.   **idp.xml **
 
-      5.   **idp.xml **
+In order to run the IdP, Tomcat must be informed of the location of the IdP warfile.  This should be done with a context descriptor by creating the file CATALINA\_BASE/conf/Catalina/localhost/idp.xml and placing the following content in it:
 
-       In order to run the IdP, Tomcat must be informed of the location of the IdP warfile.  This should be done with a context descriptor by creating the
-
-      file CATALINA\_BASE/conf/Catalina/localhost/idp.xml and placing the
-
-       following content in it:
-
-\&lt;Context docBase=&quot;/opt/shibboleth-idp/war/idp.war&quot;
-privileged=&quot;true&quot;
-antiResourceLocking=&quot;false&quot;
-unpackWAR=&quot;false&quot;
-swallowOutput=&quot;true&quot; /\&gt;
-
-     unpackWAR isn&#39;t part of the default settings, I added to optimize tomcat startup time.
+```xml
+<Context docBase="/opt/shibboleth-idp/war/idp.war"
+privileged="true"
+antiResourceLocking="false"
+unpackWAR="false"
+swallowOutput="true" />
+```
+     
+unpackWAR isn&#39;t part of the default settings, I added to optimize tomcat startup time.
 
 #### TEST CASE #1
 
