@@ -180,7 +180,7 @@ This is the master configuration file that defines authentication flow. In the s
         <value>%{idp.home}/conf/attribute-resolver-full.xml</value>
     </util:list>
 ```
-         Ref: [https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-services-xml](https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-services-xml)
+Ref: [https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-services-xml](https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-services-xml)
 
 ##### 3. attribute-filter.xml
 
@@ -231,7 +231,8 @@ Ref: [https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-ldap
 
 Locate _idp.encryption.optional_ property at line 60. uncomment it and change the value to true. This is necessary because the Controller requires SAML responses to be signed and encrypted. It took a while to figure this out.
 
-> #If true, encryption will happen whenever a key to use can be located, but failure to encrypt won&#39;t result in request failure.
+> #If true, encryption will happen whenever a key to use can be located, 
+> #but failure to encrypt won&#39;t result in request failure.
 >
 > idp.encryption.optional = true
 
@@ -300,7 +301,9 @@ Download tomcat 8 from  [https://tomcat.apache.org/download-80.cgi](https://tomc
 1. Set **CATALINA\_HOME** in your /etc/environment file
 
 `sudo vi /etc/environment`
+``
 paste: `export CATALINA\_HOME='/opt/apache-tomcat-8.5.15'`
+``
 `source /etc/environment`
 
 2. Copy this [sh file](https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-setenv-sh)  into CATALINA\_HOME/bin
