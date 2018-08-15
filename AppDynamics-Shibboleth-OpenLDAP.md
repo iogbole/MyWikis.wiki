@@ -232,16 +232,15 @@ Ref: [https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-ldap
 
 Locate _idp.encryption.optional_ property at line 60. uncomment it and change the value to true. This is necessary because the Controller requires SAML responses to be signed and encrypted. It took a while to figure this out.
 
-# If true, encryption will happen whenever a key to use can be located, but
-# failure to encrypt won&#39;t result in request failure.
+> #If true, encryption will happen whenever a key to use can be located, but
+> #failure to encrypt won&#39;t result in request failure.
+> idp.encryption.optional = true
 
-idp.encryption.optional = true
-
-        Ref : [https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-idp-properties](https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-idp-properties)
+Ref : [https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-idp-properties](https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-idp-properties)
 
 ##### 6. controller.xml
 
-This is where it got a bit challenging, unlike most applications I have worked with in the past, AppD doesn&#39;t provide or generate it&#39;s own SAML metadata. This limitation makes it slightly difficult to integrate the Controller with  non-cloud based IdPs like ADFS, PingFed, especially Shibboleth. I was able to generate a working Controller metadata after a few iterations, and it can be re-used by changing the controller&#39;s URL. Download it from  [https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-controller-xml](https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-controller-xml), modify it i.e change the controller URL and copy it to _/opt/shibboleth-idp/metadata_
+This is where it got a bit challenging, unlike most applications I have worked with in the past, AppD doesn&#39;t provide or generate it&#39;s own SAML metadata. This limitation makes it slightly difficult to integrate the Controller with non-cloud based IdPs like ADFS, PingFed, especially Shibboleth. I was able to generate a working Controller metadata after a few iterations, and it can be re-used by changing the controller&#39;s URL. Download it from  [https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-controller-xml](https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-controller-xml), modify it i.e change the controller URL and copy it to _/opt/shibboleth-idp/metadata_
 
 ##### 7. metadata-providers.xml
 
@@ -249,11 +248,12 @@ This is where it got a bit challenging, unlike most applications I have worked w
 
         Scroll to the bottom of the file and add this line - to define the controller&#39;s metadata as shown in 6 above.
 
-         \&lt;MetadataProvider id=&quot;LocalMetadata&quot; xsi:type=&quot;FilesystemMetadataProvider&quot; metadataFile=&quot;%{idp.home}/metadata/controller.xml&quot;/\&gt;
+ ```xml 
+ <MetadataProvider id="LocalMetadata" xsi:type="FilesystemMetadataProvider" metadataFile="%{idp.home}/metadata/controller.xml"/>
+```
+repeat the above line (but change the providerID) for each service provider (ie. controller) you&#39;d like to add.
 
-        repeat the above line (but change the providerID) for each service provider (ie. controller) you&#39;d like to add.
-
-        Ref: [https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-metadata-provider-xml](https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-metadata-provider-xml)
+ Ref: [https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-metadata-provider-xml](https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-metadata-provider-xml)
 
 ##### 8. access-control.xml
 
@@ -261,24 +261,26 @@ This is where it got a bit challenging, unlike most applications I have worked w
 
         (whatismyip.com) in the allowed IP address ranges.
 
-\&lt;entry key=&quot;AccessByIPAddress&quot;\&gt;
-\&lt;bean id=&quot;AccessByIPAddress&quot; parent=&quot;shibboleth.IPRangeAccessControl&quot;
-p:allowedRanges=&quot;#{ {&#39;127.0.0.1/32&#39;, &#39;::1/128&#39;, &#39;your-internet-ip/32&#39; } }&quot; /\&gt;
-\&lt;/entry\&gt;
+```xml 
+<entry key="AccessByIPAddress">
+<bean id="AccessByIPAddress" parent="shibboleth.IPRangeAccessControl"
+p:allowedRanges="#{ {'127.0.0.1/32', '::1/128', 'your-internet-ip/32' } }" />
+</entry>
+```
 
 ##### 9. logback.xml
 
-       Last but not the least, bump IdP logging level to temporarily DEBUG or TRACE to help you figure out any issues that may arise.
+Last but not the least, bump IdP logging level to temporarily DEBUG or TRACE to help you figure out any issues that may arise.
 
-\&lt;!-- Logging level shortcuts. --\&gt;
-\&lt;variable name=&quot;idp.loglevel.idp&quot; value=&quot;TRACE&quot; /\&gt;
-\&lt;variable name=&quot;idp.loglevel.ldap&quot; value=&quot;TRACE&quot; /\&gt;
-\&lt;variable name=&quot;idp.loglevel.messages&quot; value=&quot;INFO&quot; /\&gt;
-\&lt;variable name=&quot;idp.loglevel.encryption&quot; value=&quot;INFO&quot; /\&gt;
-\&lt;variable name=&quot;idp.loglevel.opensaml&quot; value=&quot;INFO&quot; /\&gt;
-\&lt;variable name=&quot;idp.loglevel.props&quot; value=&quot;INFO&quot; /\&gt;
+> <!-- Logging level shortcuts. -->
+> <variable name="idp.loglevel.idp" value="TRACE" />
+> <variable name="idp.loglevel.ldap" value="TRACE" />
+> <variable name="idp.loglevel.messages" value="INFO" />
+> <variable name="idp.loglevel.encryption" value="INFO" />
+> <variable name="idp.loglevel.opensaml" value="INFO" />
+> <variable name="idp.loglevel.props" value="INFO" />
 
-        Ref: [https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-logback-xml](https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-logback-xml)
+Ref: [https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-logback-xml](https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-logback-xml)
 
 ##### 10. Install NTP
 
