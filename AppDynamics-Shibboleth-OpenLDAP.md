@@ -379,7 +379,7 @@ Attempt to login to your controller from a new browser session
 
 See the attached video for a successful validation of the above test cases.
 
-[!video][appd](https://my.mixtape.moe/dyvywg.mp4){ size=20 }
+[![Demo CountPages alpha](https://share.gifyoutube.com/KzB6Gb.gif)](https://my.mixtape.moe/dyvywg.mp4)
 
 
 **Troubleshooting tools **
