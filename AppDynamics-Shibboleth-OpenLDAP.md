@@ -379,8 +379,15 @@ Attempt to login to your controller from a new browser session
 
 See the attached video for a successful validation of the above test cases.
 
-[![Demo CountPages alpha](https://share.gifyoutube.com/KzB6Gb.gif)](https://my.mixtape.moe/dyvywg.mp4)
 
+
+<script src="http://vjs.zencdn.net/4.0/video.js"></script>
+
+<video id="pelican-installation" class="video-js vjs-default-skin" controls
+preload="auto" width="683" height="384" poster="/static/screencasts/pelican-installation.png"
+data-setup="{}">
+<source src="https://my.mixtape.moe/dyvywg.mp4" type='video/mp4'>
+</video>
 
 **Troubleshooting tools **
 
