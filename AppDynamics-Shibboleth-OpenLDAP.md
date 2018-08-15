@@ -88,7 +88,9 @@ Modify your `/etc/hosts`:
 
 `vim /etc/hosts`
 
-\&lt;ravello vm ip address\&gt; idp.appd.com
+<vm ip address> idp.appd.com
+
+_Note, ignore the step above if your server is assigned domain name, especially if you do not have a static IP_
 
 Download the latest version of shib from  - [https://shibboleth.net/downloads/identity-provider](https://shibboleth.net/downloads/identity-provider/). version 3.3.1 is the latest as at the time of writing this wiki.
 
@@ -108,17 +110,13 @@ Execute the install script.
 
 Sample response to the install prompts are:
 
-Installation Directory: [/opt/shibboleth-idp]
+Installation Directory: _[/opt/shibboleth-idp]_
 
-Hostname: [localhost.localdomain]
+Hostname: _[idp.appd.com]_
 
-idp.appd.com
+SAML EntityID: `[https://idp.appd.com/idp/shibboleth]`
 
-SAML EntityID: [https://idp.appd.com/idp/shibboleth]
-
-Attribute Scope: [localdomain]
-
-appd.com
+Attribute Scope: _[appd.com]_
 
 Backchannel PKCS12 Password: #PASSWORD-FOR-BACKCHANNEL#
 
@@ -132,17 +130,17 @@ Re-enter password: #PASSWORD-FOR-COOKIE-ENCRYPTION#
 
 Import the JST libraries to visualize the IdP status page:
 
-cd /opt/shibboleth-idp/edit-webapp/WEB-INF/lib
-wget [https://build.shibboleth.net/nexus/service/local/repositories/thirdparty/content/javax/servlet/jstl/1.2/jstl-1.2.jar](https://build.shibboleth.net/nexus/service/local/repositories/thirdparty/content/javax/servlet/jstl/1.2/jstl-1.2.jar)
-cd /opt/shibboleth-idp/bin ; ./build.sh -Didp.target.dir=/opt/shibboleth-idp
+_cd /opt/shibboleth-idp/edit-webapp/WEB-INF/lib_
+`wget [https://build.shibboleth.net/nexus/service/local/repositories/thirdparty/content/javax/servlet/jstl/1.2/jstl-1.2.jar](https://build.shibboleth.net/nexus/service/local/repositories/thirdparty/content/javax/servlet/jstl/1.2/jstl-1.2.jar)`
+`cd /opt/shibboleth-idp/bin ; ./build.sh -Didp.target.dir=/opt/shibboleth-idp`
 
 Shib&#39;s configuration needs a lot of patience, it&#39;s like peeling an onion - one layer at time and sometimes it makes tear up.  I&#39;d open a new terminal and tail the logs in the test case sessions.
 
 Let&#39;s get started!
 
-Change directory to the conf folder and let&#39;s start with the attrribute-resolver-full.xml file.
+Change directory to the conf folder and let&#39;s start with the `attrribute-resolver-full.xml` file.
 
-1. 1.attribute-resolver-full.xml
+1. attribute-resolver-full.xml
 
 This configuration file defines how user attributes are to be constructed and then encoded prior to being sent on to a relying party trust.
 
@@ -171,7 +169,7 @@ Note that the StartTLSTrustCredential block is commented out because we do not r
 
 Ref: [https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-attribute-resolver-full-xml](https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-attribute-resolver-full-xml)
 
-**2. services.xml **
+2. services.xml
 
 This is the master configuration file that defines authentication flow. In the services.xml file, locate attribute-resolver.xml, and change it to attribute-resolver-full.xml
 
@@ -184,7 +182,7 @@ This is the master configuration file that defines authentication flow. In the s
 
 ##### 3. attribute-filter.xml
 
-This configuration file acts like shib&#39;s custom officer, it ensures only attributes that are defined are released to a Service Provider.  Add this block of code to the file, and change the value parameter  to your controller&#39;s IP or URL.
+This configuration file acts like shib&#39;s custom officer, it ensures only attributes that are defined are released to a Service Provider.  Add this block of code to the file, and change the value parameter to your controller&#39;s IP or URL.
 
 \&lt;AttributeFilterPolicy id=&quot;releaseToAppD&quot;\&gt;
 
