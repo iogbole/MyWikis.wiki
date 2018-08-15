@@ -130,11 +130,13 @@ Re-enter password: #PASSWORD-FOR-COOKIE-ENCRYPTION#
 
 Import the JST libraries to visualize the IdP status page:
 
-_cd /opt/shibboleth-idp/edit-webapp/WEB-INF/lib_
-`wget [https://build.shibboleth.net/nexus/service/local/repositories/thirdparty/content/javax/servlet/jstl/1.2/jstl-1.2.jar](https://build.shibboleth.net/nexus/service/local/repositories/thirdparty/content/javax/servlet/jstl/1.2/jstl-1.2.jar)`
+`cd /opt/shibboleth-idp/edit-webapp/WEB-INF/lib`
+
+`wget https://build.shibboleth.net/nexus/service/local/repositories/thirdparty/content/javax/servlet/jstl/1.2/jstl-1.2.jar`
+
 `cd /opt/shibboleth-idp/bin ; ./build.sh -Didp.target.dir=/opt/shibboleth-idp`
 
-Shib&#39;s configuration needs a lot of patience, it&#39;s like peeling an onion - one layer at time and sometimes it makes tear up.  I&#39;d open a new terminal and tail the logs in the test case sessions.
+Shib&#39;s configuration needs a lot of patience, it&#39;s like peeling an onion - one layer at a time and sometimes it makes tear up.  I&#39;d open a new terminal and tail the logs in the test case sessions.
 
 Let&#39;s get started!
 
