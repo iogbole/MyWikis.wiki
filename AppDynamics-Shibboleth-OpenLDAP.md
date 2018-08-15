@@ -1,6 +1,6 @@
 # Setting up Shibboleth and OpenLDAP
 
-This blog post is a practical guide on how to install and configure OpenSAML, OpenLDAP and integrate it with the  controller&#39;s Single Sign-On (SSO) authentication. SSO is an authentication mechanism that enables users to login to one or many applications with the same user name and password. This single credential is, in most cases,  stored and managed from a central repository called LDAP.
+This wiki is a practical guide on how to install and configure OpenSAML, OpenLDAP and integrate it with the  controller&#39;s Single Sign-On (SSO) authentication. SSO is an authentication mechanism that enables users to login to one or many applications with the same user name and password. This single credential is, in most cases,  stored and managed from a central repository called LDAP.
 
 ### Hardware Requirements
 
@@ -60,7 +60,7 @@ Open port 389 on Ravello and test connectivity to your LDAP server.
 
 Alternatively, download and [setup phpLDAPAdmin](https://support.eapps.com/index.php?/Knowledgebase/Article/View/437/55/user-guide---openldap-and-phpldapadmin#installing-openldap-and-phpldapadmin), but this may require a few iterations to complete the setup.
 
-For consistency with this guide, create an Organization unite called uk, that way, we will refer to our Base DN as `_ou=uk,dc=app,dc=com_` going forward.
+For consistency with this guide, create an Organization unite called uk, that way, we will refer to our Base DN as `ou=uk,dc=app,dc=com` going forward.
 
 Create a user, or use this shell script to create LDAP users in bulk - [https://github.com/iogbole/bulk-add-ldap-users](https://github.com/iogbole/bulk-add-ldap-users)
 
@@ -82,29 +82,29 @@ to set the JAVA\_HOME environment variable.
 
 ### Install Shibboleth
 
-You have probably heard of OKTA, OneLogin, ADFS, PingId etc, but not so much of Shibboleth. Shibboleth performs exact functions (and even more) as the popular Identity Providers; it is an Open Source SAML Identity Provider and it has out of the box support for  LDAP, Kerberos, JAAS, X.509, SPNEGO and multifactor authentication with Duo, google etc.
+You have probably heard of OKTA, OneLogin, ADFS, PingId etc, but not so much of Shibboleth. Shibboleth performs exact functions (and even more) as the popular Identity Providers; it is an Open Source SAML Identity Provider and it has out of the box support for LDAP, Kerberos, JAAS, X.509, SPNEGO and multifactor authentication with Duo, google etc.
 
-Modify your /etc/hosts:
+Modify your `/etc/hosts`:
 
-vim /etc/hosts
+`vim /etc/hosts`
 
 \&lt;ravello vm ip address\&gt; idp.appd.com
 
-Download the latest version of shib from  - [https://shibboleth.net/downloads/identity-provider](https://shibboleth.net/downloads/identity-provider/). version 3.3.1 is the latest as at the time of writing this blogpost.
+Download the latest version of shib from  - [https://shibboleth.net/downloads/identity-provider](https://shibboleth.net/downloads/identity-provider/). version 3.3.1 is the latest as at the time of writing this wiki.
 
-cd /tmp
+`cd /tmp`
 wget [https://shibboleth.net/downloads/identity-provider/3.3.1/shibboleth-identity-provider-3.3.1.zip](https://shibboleth.net/downloads/identity-provider/3.3.1/shibboleth-identity-provider-3.3.1.zip)
 unzip shibboleth-identity-provider-3.3.1.zip
 
 Next, change to root user, then change directory to the shibboleth directory.
 
-sudo su -
+`sudo su -`
 
-cd /tmp/shibboleth-identity-provider-3.3.1/bin  &amp; source /etc/environment
+`cd /tmp/shibboleth-identity-provider-3.3.1/bin  &amp; source /etc/environment`
 
 Execute the install script.
 
-./install.sh
+`./install.sh`
 
 Sample response to the install prompts are:
 
