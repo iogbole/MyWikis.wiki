@@ -324,13 +324,13 @@ Comment out port 8080, and add the following block of code to open port 8433. Op
 clientAuth="false" sslProtocol="TLS"/>
 ```
 
-_Note : KeystorePass should be the same as the backchannel password you provided whilst installing shibboleth. _
+_Note : KeystorePass should be the same as the backchannel password you provided whilst installing shibboleth_
 
 Ref  [https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-server-xml](https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-server-xml)
 
 5. idp.xml
 
-In order to run the IdP, Tomcat must be informed of the location of the IdP warfile.  This should be done with a context descriptor by creating the file CATALINA\_BASE/conf/Catalina/localhost/idp.xml and placing the following content in it:
+In order to run the IdP, Tomcat must be informed of the location of the IdP war file. This should be done with a context descriptor by creating the file CATALINA_BASE/conf/Catalina/localhost/idp.xml and placing the following content in it:
 
 ```xml
 <Context docBase="/opt/shibboleth-idp/war/idp.war"
@@ -340,25 +340,23 @@ unpackWAR="false"
 swallowOutput="true" />
 ```
      
-unpackWAR isn&#39;t part of the default settings, I added to optimize tomcat startup time.
+unpackWAR isn&#39;t part of the default settings, I added it to optimize tomcat startup time.
 
 #### TEST CASE #1
 
-1. start tomcat:  sudo ./catalina.sh run
+1. start tomcat:  `sudo ./catalina.sh run`
 2. Access tomcat home page [https://tomcat-server-fqdn:8443](https://server-fqdn:8443)
-3.
 3.Access idp status page at [https://tomcat-server-fqdn:8443/idp/status](https://tomcat-server-fqdn:8443/idp/status)
 
 ![shibb](https://user-images.githubusercontent.com/2548160/44152318-24ed39b4-a09d-11e8-84de-c0f4663b7fe9.png)
 
-
-4. Use IDP\_HOME/log/idp-process.log and catalina.out logs to debug any issues until the 2 test cases pass.
+4. Use IDP_HOME/log/idp-process.log and catalina.out logs to debug any issues until the 2 test cases pass.
 
 ### Controller Integration
 
 Copy the IdP signing certificate (without any whitespace) by executing :
 
- sudo cat /opt/shibboleth-idp/credentials/idp-signing.crt
+`sudo cat /opt/shibboleth-idp/credentials/idp-signing.crt`
 
 Next, login to the controller and follow the instructions as shown below:
 
@@ -368,17 +366,17 @@ Next, login to the controller and follow the instructions as shown below:
 #### Connecting the dots:
 
 1. The login URL is in two parts:   [https://idp.localhost.com:8443/idp/profile/SAML2/POST/SSO?providerId=http://192.168.33.1:8090/controller](https://idp.localhost.com:8443/idp/profile/SAML2/POST/SSO?providerId=http://192.168.33.1:8090/controller). It consists of the IdP URL and the providerID parameter. The value of this parameter must correspond with the EntityID value in the controller.xml file, and it should be the Controller&#39;s URL
-2. SAML Attribute Mappings : These values correspond with the attributes that was specified in the attribute-filter.xml, uid is the user id in LDAP, givenName is the user&#39;s first name and mail is duh!
+2. SAML Attribute Mappings: These values correspond with the attributes that were specified in the attribute-filter.xml, uid is the user id in LDAP, givenName is the user&#39;s first name and mail are.. duh!
 3. Assign a default role to SAML users, save the settings and let&#39;s authenticate!
 
 #### TEST CASE #2
 
-Attempt to login to your controller from a new browser session
+Attempt to log in to your controller from a new browser session
 
-1. Controller successfully redirects to IdP login page
+1. AppDynamics Controller successfully redirects to IdP login page
 2. IdP successfully authenticates the user against your LDAP server
 3. IdP successfully redirects back the controller
-4. Controller is able to decode SAML response.
+4. AppDynamics controller is able to decode SAML response.
 
 See the attached video for a successful validation of the above test cases.
 
@@ -386,13 +384,9 @@ See the attached video for a successful validation of the above test cases.
 
 **Troubleshooting tools **
 
-1. [https://idp.ssocircle.com/sso/toolbox/samlDecode.jsp](https://idp.ssocircle.com/sso/toolbox/samlDecode.jsp) : Decode SAML response
-2. [SAML Tracer](https://addons.mozilla.org/en-GB/firefox/addon/saml-tracer/) - Live debug of SAML responses and transposes
-3. [https://www.samltool.com/validate\_response.php](https://www.samltool.com/validate_response.php) : Validate SAML Responses and generate SAML metadata.
-
-#### Ravello BluePrint
-
-[https://cloud.ravellosystems.com/#/0/library/blueprints/83134680/canvas](https://cloud.ravellosystems.com/#/0/library/blueprints/83134680/canvas)
+1. https://idp.ssocircle.com/sso/toolbox/samlDecode.jsp : Decode SAML response 
+2. SAML Tracer - Live debug of SAML responses and transposes 
+3. https://www.samltool.com/validate_response.php : Validate SAML Responses and generate SAML metadata.
 
 [TODO]
 
@@ -400,8 +394,8 @@ See the attached video for a successful validation of the above test cases.
 
 **References: **
 
-1. Troubleshooting SSO SAML Integration - [https://prezi.com/si2iwzwwnogy/saml-sso-basics-integration-troubleshooting/](https://prezi.com/si2iwzwwnogy/saml-sso-basics-integration-troubleshooting/)
-2. Shibboleth and OpenDS installation - [https://prezi.com/nc8\_vxgzdryv/saml-ssoldap/](https://prezi.com/nc8_vxgzdryv/saml-ssoldap/)
-3. Shibboleth documentation - [https://wiki.shibboleth.net/confluence/display/IDP30/Configuration](https://wiki.shibboleth.net/confluence/display/IDP30/Configuration)
-4. How to use ADFS to restrict access to a relying party trust (controller) - [https://blogs.technet.microsoft.com/israelo/2015/03/27/restricting-access-to-yammer-using-adfs-claims-transformation-rule/](https://blogs.technet.microsoft.com/israelo/2015/03/27/restricting-access-to-yammer-using-adfs-claims-transformation-rule/)
-5. How to Install OpenLDAP - [https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-a-basic-ldap-server-on-an-ubuntu-12-04-vps](https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-a-basic-ldap-server-on-an-ubuntu-12-04-vps)
+1.Troubleshooting SSO SAML Integration - https://prezi.com/si2iwzwwnogy/saml-sso-basics-integration-troubleshooting/ 
+2.Shibboleth and OpenDS installation - https://prezi.com/nc8_vxgzdryv/saml-ssoldap/ 
+3.Shibboleth documentation - https://wiki.shibboleth.net/confluence/display/IDP30/Configuration 
+4.How to use ADFS to restrict access to a relying party trust (controller) - https://blogs.technet.microsoft.com/israelo/2015/03/27/restricting-access-to-yammer-using-adfs-claims-transformation-rule/ 
+5.How to Install OpenLDAP - https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-a-basic-ldap-server-on-an-ubuntu-12-04-vps 
