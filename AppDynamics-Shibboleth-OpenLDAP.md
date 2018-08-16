@@ -102,7 +102,7 @@ Next, change to your desired user (I am using root), then change directory to th
 
 `sudo su -`
 
-`cd /tmp/shibboleth-identity-provider-3.3.1/bin  &amp; source /etc/environment`
+`cd /tmp/shibboleth-identity-provider-3.3.1/bin & source /etc/environment`
 
 Execute the install script.
 
@@ -304,7 +304,7 @@ Download tomcat 8 from  [https://tomcat.apache.org/download-80.cgi](https://tomc
 `sudo vi /etc/environment`
 
 ``
-paste: `export CATALINA_HOME='/opt/apache-tomcat-8.5.15'`
+paste: export CATALINA_HOME='/opt/apache-tomcat-8.5.15'
 ``
 
 `source /etc/environment`
@@ -315,7 +315,7 @@ paste: `export CATALINA_HOME='/opt/apache-tomcat-8.5.15'`
 
 `sudo chmod +x setenv.sh catalina.sh shutdown.sh startup.sh`
 
-1. **server.xml **
+4. server.xml
 
 Comment out port 8080, and add the following block of code to open port 8433. Open port 8433 on Ravello
 
@@ -328,7 +328,7 @@ _Note : KeystorePass should be the same as the backchannel password you provided
 
 Ref  [https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-server-xml](https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-server-xml)
 
-5.   **idp.xml **
+5. idp.xml
 
 In order to run the IdP, Tomcat must be informed of the location of the IdP warfile.  This should be done with a context descriptor by creating the file CATALINA\_BASE/conf/Catalina/localhost/idp.xml and placing the following content in it:
 
