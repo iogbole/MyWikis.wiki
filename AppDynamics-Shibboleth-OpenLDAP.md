@@ -54,7 +54,7 @@ You will be asked a series of questions about how you&#39;d like to configure th
 
 Download and install Java LDAP browser - [http://jxplorer.org/downloads/index.html](http://jxplorer.org/downloads/index.html)
 
-Open port 389 on Ravello and test connectivity to your LDAP server.
+Test your LDAP server on port 389 
 
 ![ldap](https://user-images.githubusercontent.com/2548160/44148801-9aeac750-a091-11e8-9e07-d2ae9bf51621.jpg)
 
@@ -317,7 +317,7 @@ paste: export CATALINA_HOME='/opt/apache-tomcat-8.5.15'
 
 4. server.xml
 
-Comment out port 8080, and add the following block of code to open port 8433. Open port 8433 on Ravello
+Comment out port 8080, and add the following block of code to open port 8433. 
 
 ```xml
 <Connector protocol="org.apache.coyote.http11.Http11NioProtocol" port="8443" maxThreads="200" scheme="https" secure="true" SSLEnabled="true" keystoreFile="/opt/shibboleth-idp/credentials/idp-backchannel.p12" keystorePass="appdynamics"
@@ -382,7 +382,7 @@ See the attached video for a successful validation of the above test cases.
 
 ![2017-05-26_12-00-57 1](https://user-images.githubusercontent.com/2548160/44155067-2ff75c0c-a0a4-11e8-9926-4adff74d265a.gif)
 
-**Troubleshooting tools **
+**Troubleshooting tools**
 
 1. https://idp.ssocircle.com/sso/toolbox/samlDecode.jsp : Decode SAML response 
 2. SAML Tracer - Live debug of SAML responses and transposes 
@@ -390,9 +390,9 @@ See the attached video for a successful validation of the above test cases.
 
 [TODO]
 
-**Troubleshooting tips **
+**Troubleshooting tips**
 
-**References: **
+**References:**
 
 1.Troubleshooting SSO SAML Integration - https://prezi.com/si2iwzwwnogy/saml-sso-basics-integration-troubleshooting/ 
 2.Shibboleth and OpenDS installation - https://prezi.com/nc8_vxgzdryv/saml-ssoldap/ 
