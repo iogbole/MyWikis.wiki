@@ -76,9 +76,9 @@ Once that&#39;s done, execute:
 
 copy the jdk path, run `sudo vi /etc/environment` , then add
 
-`JAVA\_HOME="/usr/lib/jvm/java-8-oracle"`
+`JAVA_HOME='/usr/lib/jvm/java-8-oracle'`
 
-to set the JAVA\_HOME environment variable.
+to set the JAVA_HOME environment variable.
 
 ### Install Shibboleth
 
@@ -98,7 +98,7 @@ Download the latest version of shib from  - [https://shibboleth.net/downloads/id
 wget [https://shibboleth.net/downloads/identity-provider/3.3.1/shibboleth-identity-provider-3.3.1.zip](https://shibboleth.net/downloads/identity-provider/3.3.1/shibboleth-identity-provider-3.3.1.zip)
 unzip shibboleth-identity-provider-3.3.1.zip
 
-Next, change to root user, then change directory to the shibboleth directory.
+Next, change to your desired user (I am using root), then change directory to the shibboleth directory.
 
 `sudo su -`
 
@@ -167,7 +167,7 @@ Uncomment the &#39;core schema attributes&#39; block, then scroll to the bottom 
     </DataConnector>`
 ```
 
-Note that the StartTLSTrustCredential block is commented out because we do not require SSL connection to our LDAP server.  You&#39;ll also need to delete this line:  ** ** _useStartTLS=&quot;%{idp.attribute.resolver.LDAP.useStartTLS:true}&quot;_
+Note that the StartTLSTrustCredential block is commented out because we do not require SSL connection to our LDAP server.  You&#39;ll also need to delete this line: _useStartTLS=&quot;%{idp.attribute.resolver.LDAP.useStartTLS:true}&quot;_
 
 Ref: [https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-attribute-resolver-full-xml](https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-attribute-resolver-full-xml)
 
@@ -205,7 +205,7 @@ This configuration file acts like shib&#39;s custom officer, it ensures only att
 
 In this case, we will be releasing giveName, uid and mail attributes to the AppDynamics controller which is the Service Provider (SP) in this context.
 
-Further, if you need to provision more that one relying party trust (i.e \&gt; 2 or more AppDynamics controller in this case), use an OR condition in the PolicyRequirementRule element instead:
+Further, if you need to provision more that one relying party trust (i.e 2 or more AppDynamics controller in this case), use an OR condition in the PolicyRequirementRule element instead:
  ```xml 
          <PolicyRequirementRule xsi:type="OR">
             <Rule xsi:type="Requester" value="http://192.168.33.1:8090/controller" />
@@ -232,6 +232,7 @@ Ref: [https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-ldap
 Locate _idp.encryption.optional_ property at line 60. uncomment it and change the value to true. This is necessary because the Controller requires SAML responses to be signed and encrypted. It took a while to figure this out.
 
 > #If true, encryption will happen whenever a key to use can be located, 
+>
 > #but failure to encrypt won&#39;t result in request failure.
 >
 > idp.encryption.optional = true
@@ -298,17 +299,19 @@ Ref: [https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-logb
 
 Download tomcat 8 from  [https://tomcat.apache.org/download-80.cgi](https://tomcat.apache.org/download-80.cgi) . unzip it to /opt/tomcat or where ever you prefer.
 
-1. Set **CATALINA\_HOME** in your /etc/environment file
+1. Set **CATALINA_HOME** in your /etc/environment file
 
 `sudo vi /etc/environment`
+
 ``
-paste: `export CATALINA\_HOME='/opt/apache-tomcat-8.5.15'`
+paste: `export CATALINA_HOME='/opt/apache-tomcat-8.5.15'`
 ``
+
 `source /etc/environment`
 
-2. Copy this [sh file](https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-setenv-sh)  into CATALINA\_HOME/bin
+2. Copy this [sh file](https://gist.github.com/iogbole/944996b728af4464c21ecdb7625351a1#file-setenv-sh)  into CATALINA_HOME/bin
 
-3. Whilst in CATALINA\_HOME/bin, make the following scripts executable.
+3. Whilst in CATALINA_HOME/bin, make the following scripts executable.
 
 `sudo chmod +x setenv.sh catalina.sh shutdown.sh startup.sh`
 
